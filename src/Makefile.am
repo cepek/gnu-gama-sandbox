@@ -12,7 +12,6 @@ endif
 
 if GNU_GAMA_G3_ENABLED
    GAMA_G3 = gama-g3
-   GAMA_G3_ITER = gama-g3-iter
 endif
 
 if GNU_GAMA_LOCAL_TEST_YAML_CPP
@@ -20,7 +19,7 @@ if GNU_GAMA_LOCAL_TEST_YAML_CPP
 endif
 
 bin_PROGRAMS = $(GAMA_LOCAL) $(COMPARE_XYZ) $(GAMA_YAML) \
-               $(GAMA_G3) $(GAMA_G3_ITER)
+               $(GAMA_G3)
 
 # $(GAMA_G3_ITER)
 
@@ -48,12 +47,6 @@ if GNU_GAMA_G3_ENABLED
    gama_g3_SOURCES  = gama-g3.cpp
    gama_g3_LDADD    = $(top_builddir)/lib/libgama.a
    gama_g3_CPPFLAGS = -I $(top_srcdir)/lib
-endif
-
-if GNU_GAMA_G3_ENABLED
-   gama_g3_iter_SOURCES  = gama-g3-iter.cpp
-   gama_g3_iter_LDADD    = $(top_builddir)/lib/libgama.a
-   gama_g3_iter_CPPFLAGS = -I $(top_srcdir)/lib
 endif
 
 if GNU_GAMA_LOCAL_TEST_YAML_CPP

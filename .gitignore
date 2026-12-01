@@ -44,6 +44,7 @@ Makefile.user
 *.json
 out
 *.patch
+.idea/
 #
 aclocal.m4
 autom4te.cache/
@@ -107,7 +108,6 @@ doc/gama.t2d
 doc/gama.dvi
 #
 src/gama-g3
-src/gama-g3-iter
 src/gama-local
 src/gama-local-deformation
 src/gama-local-xml2txt
