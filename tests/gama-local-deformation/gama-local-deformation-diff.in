@@ -2,7 +2,6 @@
 
 set -e
 
-#??? exit 0
 
 RESULTS=@abs_top_builddir@/tests/gama-local-deformation
 RESULTS=$RESULTS/results/@PACKAGE_VERSION@/diff
