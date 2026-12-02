@@ -2,7 +2,6 @@
 
 set -e
 
-
 RESULTS=@abs_top_builddir@/tests/gama-local-deformation
 RESULTS=$RESULTS/results/@PACKAGE_VERSION@/diff
 mkdir -p $RESULTS
