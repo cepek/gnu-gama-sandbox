@@ -1,10 +1,49 @@
 #include <iostream>
+#include <string>
 #include <gnu_gama/g3/g3_model.h>
 
-int main(int args, char* argv[])
+using std::cerr;
+using std::endl;
+using std::string;
+
+int help(int argc, char* argv[])
 {
-  std::cerr << "\ngama-g3-iter ...\n\n";
+  bool display_help = argc != 4;
+
+  if (!display_help) for (int i=1; i<argc; i++)
+    {
+      const std::string help = argv[i];
+      if (help == "-h" ||
+          help == "--h" ||
+          help == "-help" ||
+          help == "--help" )
+        {
+          display_help = true;
+          break;
+        }
+    }
+
+  if(display_help)
+    {
+      std::cerr << "\nUsage: gama-g3-iter  gama-g3.inp.xml  gama-g3.out.xml"
+                   "  next_iteration.inp.xml \n\n";
+
+      std::cerr <<
+        "   Read gama-g3 adjustment xml input and output files and combine them\n"
+        "   into updated iteration XML input file\n\n";
+
+      return 1;
+    }
+
+  return 0;
+}
+
+
+int main(int argc, char* argv[])
+{
+  if (help(argc, argv)) return 1;
 
   GNU_gama::g3::Model* model = new GNU_gama::g3::Model();
-  // std::cout << model << "\n";
+  //std::cout << model << "\n";
+
 }
