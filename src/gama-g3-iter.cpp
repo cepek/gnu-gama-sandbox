@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 #include <gnu_gama/g3/g3_model.h>
 
@@ -8,7 +9,7 @@ using std::string;
 
 int help(int argc, char* argv[])
 {
-  bool display_help = argc != 4;
+  bool display_help = argc != 4; // gama-g3-iter  input1 input2 output
 
   if (!display_help) for (int i=1; i<argc; i++)
     {
@@ -42,8 +43,8 @@ int help(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
   if (help(argc, argv)) return 1;
-
-  GNU_gama::g3::Model* model = new GNU_gama::g3::Model();
+  
+  //GNU_gama::g3::Model* model = (argc==3) ? 0 : new GNU_gama::g3::Model();
   //std::cout << model << "\n";
 
 }

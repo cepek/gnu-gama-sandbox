@@ -26,6 +26,7 @@ temp
 *.pdf
 *.[oa]
 *~
+.zed
 \#*\#
 gama-*.*.tar.gz
 gama-*.*.tar.gz.sig
@@ -82,6 +83,7 @@ tests/gama-local/xmllint-gama-local-xsd
 tests/gama-local/xmllint-gama-local-adjustment-xsd
 tests/gama-g3/src/check_ellipsoid_xyz2blh
 tests/gama-g3/src/check_ellipsoid_xyz2blh_list
+tests/gama-g3/src/gama-g3-iter
 tests/krumm/cmp_xml_file
 #
 Testing/
