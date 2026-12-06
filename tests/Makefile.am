@@ -2,6 +2,7 @@ EXTRA_DIST = CMakeLists.txt
 
 if GNU_GAMA_G3_ENABLED
    GAMA_G3 = gama-g3
+   GAMA_G3_ITER = gama-g3-iter
 endif
 
 if GNU_GAMA_LOCAL_EXTRA_TESTS
@@ -25,4 +26,4 @@ KRUMM = krumm
 
 
 SUBDIRS = $(GAMA_LOCAL) $(GAMA_LOCAL_DEFORMATION) $(COMPARE_XYZ) \
-          $(KRUMM) $(EXTRA_TESTS) $(GAMA_G3)
+          $(KRUMM) $(EXTRA_TESTS) $(GAMA_G3) $(GAMA_G3_ITER)

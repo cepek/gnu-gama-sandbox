@@ -7,6 +7,10 @@ using std::cerr;
 using std::endl;
 using std::string;
 
+std::ifstream g3inp;
+std::ifstream g3out;
+std::ofstream g3iter;
+
 int help(int argc, char* argv[])
 {
   bool display_help = argc != 4; // gama-g3-iter  input1 input2 output
@@ -24,14 +28,13 @@ int help(int argc, char* argv[])
         }
     }
 
-  if(display_help)
-    {
-      std::cerr << "\nUsage: gama-g3-iter  gama-g3.inp.xml  gama-g3.out.xml"
-                   "  next_iteration.inp.xml \n\n";
+  if(display_help)  {
+    std::cerr << "\nUsage: gama-g3-iter  gama-g3.inp.xml  gama-g3.out.xml"
+      "  next_iteration.inp.xml \n\n";
 
-      std::cerr <<
-        "   Read gama-g3 adjustment xml input and output files and combine them\n"
-        "   into updated iteration XML input file\n\n";
+    std::cerr <<
+      "   Read gama-g3 adjustment XML input and output files and combine them\n"
+      "   into updated iteration XML input file\n\n";
 
       return 1;
     }
@@ -40,11 +43,50 @@ int help(int argc, char* argv[])
 }
 
 
+int read_gama_g3_input(std::string g3inp_file_name)
+{
+  g3inp.open(g3inp_file_name);
+  if (!g3inp.is_open()) {
+    std::cerr << "Error opening file: "<< g3inp_file_name << std::endl;
+    return 1;
+  }
+
+  std::string line;
+  while(std::getline(g3inp, line))
+    {
+      if (line.find("</g3-model>") != std::string::npos) break;
+
+      std::cout << line << std::endl;
+    }
+
+  return 0;
+}
+
+int read_gama_g3_output(std::string g3out_file_name)
+{
+  g3out.open(g3out_file_name);
+  if (!g3out.is_open()) {
+    std::cerr << "Error opening file: "<< g3out_file_name << std::endl;
+    return 1;
+  }
+
+  return 0;
+}
+
+
 int main(int argc, char* argv[])
 {
   if (help(argc, argv)) return 1;
-  
-  //GNU_gama::g3::Model* model = (argc==3) ? 0 : new GNU_gama::g3::Model();
-  //std::cout << model << "\n";
 
+  read_gama_g3_input(argv[1]);
+
+  std::cout << "<!-- free adjusted XYZ  -->\n\n";
+
+  read_gama_g3_output(argv[2]);
+
+  std::cout <<
+    "</adjusted-observations>\n"
+    "</g3-adjustment-results>\n"
+    "\n"
+    "</gnu-gama-data>\n";
 }
