@@ -82,15 +82,42 @@ int open_files(std::string g3inp_file_name,
 }
 
 
+// Copy the input file up to the closing tag </g3-model>. The rest of
+// the input, starting with </g3-model>, is stored in g3inp_tail and
+// written at the end of the output, so that closing tags are not
+// hard-coded.
+
+std::string g3inp_tail;
+
 int read_gama_g3_input()
 {
+  const std::string end_tag = "</g3-model>";
+  bool found = false;
+
   std::string line;
   while(std::getline(g3inp, line))
     {
-      if (line.find("</g3-model>") != std::string::npos) break;
+      auto pos = line.find(end_tag);
+      if (pos != std::string::npos)
+        {
+          if (line.find_first_not_of(" \t") < pos)
+            g3iter << line.substr(0, pos) << std::endl;
+
+          g3inp_tail = line.substr(pos) + "\n";
+          found = true;
+          break;
+        }
 
       g3iter << line << std::endl;
     }
+
+  if (!found) {
+    std::cerr << "Closing tag " << end_tag
+              << " not found in gama-g3 input file" << std::endl;
+    return 1;
+  }
+
+  while(std::getline(g3inp, line)) g3inp_tail += line + "\n";
 
   return 0;
 }
@@ -113,11 +140,7 @@ int main(int argc, char* argv[])
 
   if (read_gama_g3_output()) return 1;
 
-  g3iter <<
-    "</adjusted-observations>\n"
-    "</g3-adjustment-results>\n"
-    "\n"
-    "</gnu-gama-data>\n";
+  g3iter << g3inp_tail;
 
   g3iter.close();
   if (!g3iter) {
