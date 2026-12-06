@@ -1,0 +1,14 @@
+#!/bin/sh
+
+# Smoke test: gama-g3-iter combines gama-g3 input and adjustment output
+# files into the next iteration input file.
+
+set -e
+
+for g in @INPUT_FILES@
+do
+    @top_builddir@/src/gama-g3-iter @ITER_INPUT@/$g.xml \
+                                    @ITER_INPUT@/$g-adj.xml \
+                                    @ITER_RESULTS@/$g-iter.xml \
+                                  > @ITER_RESULTS@/$g-iter.out
+done

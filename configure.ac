@@ -244,6 +244,9 @@ AC_CONFIG_FILES([
    tests/gama-g3/Makefile
    tests/gama-g3/input/Makefile
    tests/gama-g3/src/Makefile
+   tests/gama-g3-iter/Makefile
+   tests/gama-g3-iter/input/Makefile
+   tests/gama-g3-iter/src/Makefile
    tests/extra-tests/Makefile
    tests/extra-tests/input/Makefile
    tests/krumm/Makefile
