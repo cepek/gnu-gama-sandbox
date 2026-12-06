@@ -7,8 +7,11 @@ set -e
 
 for g in @INPUT_FILES@
 do
+    rm -f @ITER_RESULTS@/$g-iter.xml
+
     @top_builddir@/src/gama-g3-iter @ITER_INPUT@/$g.xml \
                                     @ITER_INPUT@/$g-adj.xml \
-                                    @ITER_RESULTS@/$g-iter.xml \
-                                  > @ITER_RESULTS@/$g-iter.out
+                                    @ITER_RESULTS@/$g-iter.xml
+
+    test -s @ITER_RESULTS@/$g-iter.xml
 done
