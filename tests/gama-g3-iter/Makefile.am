@@ -1,5 +1,7 @@
 # Tests for gama-g3-iter (run by 'make check')
 
+EXTRA_DIST = CMakeLists.txt
+
 TESTS = gama-g3-iter.sh
 
 SUBDIRS = input src
