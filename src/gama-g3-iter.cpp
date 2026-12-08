@@ -29,13 +29,15 @@ int help(int argc, char* argv[])
         }
     }
 
-  if(display_help)  {
-    std::cerr << "\nUsage: gama-g3-iter  gama-g3.inp.xml  gama-g3.out.xml"
-      "  next_iteration.inp.xml \n\n";
+  if(display_help)
+    {
+      std:cerr <<
 
-    std::cerr <<
-      "   Read gama-g3 adjustment XML input and output files and combine them\n"
-      "   into updated iteration XML input file\n\n";
+"Usage: gama-g3-iter  gama-g3.inp.xml  gama-g3.out.xml  updated.inp.xml\n\n"
+
+"   Reads a gama-g3 adjustment input file and the corresponding XML output\n"
+"   file, and combines them into an updated XML input file for the next\n"
+"   iteration.\n\n";
 
       return 1;
     }
